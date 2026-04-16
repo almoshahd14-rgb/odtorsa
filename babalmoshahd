@@ -1,0 +1,28 @@
+// create-m3u.js
+const fs = require('fs');
+
+// المحتوى الذي حصلت عليه من الرابط
+const masterPlaylist = `#EXTM3U
+#EXT-X-VERSION:6
+#EXT-X-START:TIME-OFFSET=0.01
+#EXT-X-STREAM-INF:BANDWIDTH=290400,RESOLUTION=320x180
+https://ostora.pages.dev/api/1_0.json?token=51dd3306c7c9368c5ebbc033571e834aaed245b5c901d184185ff72fb2e07cfd&expires=1776383716
+
+#EXT-X-STREAM-INF:BANDWIDTH=466400,RESOLUTION=640x360
+https://ostora.pages.dev/api/1_1.json?token=7fbcb35cf5f75e9939030f4cd44f617e4adf9fc602d6c3f50257eca1b8547dcf&expires=1776383716
+
+#EXT-X-STREAM-INF:BANDWIDTH=598400,RESOLUTION=854x480
+https://ostora.pages.dev/api/1_2.json?token=e6d7d5b3f8631f2c22ece393d2299f54e210b62620bd3cabf550682fb27ef62b&expires=1776383716
+
+#EXT-X-STREAM-INF:BANDWIDTH=862400,RESOLUTION=1280x720
+https://ostora.pages.dev/api/1_3.json?token=4dafa031fe15117b9936f268d81f9b9391b930b77b6c9ce39d6e0f4f5139df1b&expires=1776383716
+
+#EXT-X-STREAM-INF:BANDWIDTH=1258400,RESOLUTION=1920x1078
+https://ostora.pages.dev/api/1_4.json?token=d6c577f8140a288211224baaaf78e2e291831a070c1eff5dc567e9a235efbd79&expires=1776383716`;
+
+// كتابة الملف بصيغة .m3u
+fs.writeFileSync('playlist.m3u', masterPlaylist);
+console.log('✅ تم إنشاء ملف playlist.m3u بنجاح');
+
+// لاحظ: الروابط تحتوي على توكن صلاحيته تنتهي في 1776383716 (حوالي 2026-04-17)
+// قد تحتاج لتحديث التوكن عندما ينتهي.
